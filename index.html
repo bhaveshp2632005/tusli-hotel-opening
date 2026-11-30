@@ -247,6 +247,29 @@ img,iframe{max-width:100%}
  .cd{gap:8px}
  footer{font-size:1.05rem}
 }
+
+/* ===== v3: gallery fix + extra animation ===== */
+.trk{align-items:stretch}
+.sl{display:block;position:relative;aspect-ratio:5/4;background:#0a0b0b;isolation:isolate}
+.sl::before{content:"";position:absolute;inset:-20px;background:var(--u) center/cover;filter:blur(22px) brightness(.55) saturate(1.2);z-index:-1}
+.sl img,.sl img.w{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-height:none;padding:0;border:0;background:none;border-radius:0;object-fit:cover}
+.sl img.w{object-fit:contain}
+.sl.act img.w{transform:scale(1.02)}
+.gp{position:absolute;left:8px;bottom:8px;width:calc(100% - 16px);height:3px;border-radius:3px;transform-origin:left;background:linear-gradient(90deg,var(--mar),var(--gold2));animation:gp 3.8s linear forwards;z-index:3}
+@keyframes gp{from{transform:scaleX(0)}}
+.cnt{position:absolute;top:16px;right:16px;z-index:3;font-size:.75rem;padding:3px 10px;border-radius:20px;background:#121413cc;border:1px solid var(--gold)}
+.reveal>*{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in>*{opacity:1;transform:none}
+.reveal.in>:nth-child(2){transition-delay:.1s}.reveal.in>:nth-child(3){transition-delay:.2s}
+.reveal.in>:nth-child(4){transition-delay:.3s}.reveal.in>:nth-child(5){transition-delay:.4s}
+.btn{position:relative;overflow:hidden}
+.rp{position:absolute;border-radius:50%;background:#ffffff55;transform:scale(0);animation:rp .65s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+.dy button{position:relative}
+.dy button.on::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid var(--gold2);animation:ringo 1s ease-out forwards;pointer-events:none}
+@keyframes ringo{from{transform:scale(.4);opacity:1}to{transform:scale(1.7);opacity:0}}
+.tl .it:has(.st.live)::before{animation:dotp 1.4s ease-in-out infinite}
+@keyframes dotp{50%{box-shadow:0 0 0 12px #dc143c00;transform:scale(1.25)}}
 </style></head><body>
 
 <div id="cut">
@@ -320,9 +343,9 @@ img,iframe{max-width:100%}
 <script>
 const $=s=>document.querySelector(s);
 // ===== EDIT THESE =====
-const MAPS="https://maps.app.goo.gl/tvoFVj2c5DRcrJvV6?g_st=ac";      // paste Google Maps link of Hotel Tulsi
-const ADDRESS="";   // full address text
-const PHONE="919754715670";     // e.g. 919XXXXXXXXX
+const MAPS="https://maps.app.goo.gl/tvoFVj2c5DRcrJvV6?g_st=ac";
+const ADDRESS="";
+const PHONE="919754715670";
 // ======================
 if(ADDRESS)$('#addr').textContent=ADDRESS;
 if(MAPS){const a=$('#dir');a.href=MAPS;a.hidden=false}
@@ -369,11 +392,13 @@ tl.addEventListener('click',e=>{if(e.target.classList.contains('eb')){lb.querySe
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='hotel-tulsi-'+v[1].replace(/\W+/g,'-')+'.ics';document.body.appendChild(a);a.click();a.remove()});
 // gallery
 const P=[["photos/render.webp","Hotel Tulsi – our design"],["photos/welcome.webp","Welcome to Hotel Tulsi"],["photos/selfie-point.webp","The golden leaf Selfie Point"],["photos/chai-lila.webp","Chai Lila – open-air café seating"]];
-const trk=$('#trk'),dots=$('#dots'),lb=$('#lb');let cur=0;
-P.forEach((p,i)=>{const s=document.createElement('div'),im=new Image();s.className='sl';im.decoding='async';if(i>1)im.loading='lazy';im.width=900;im.height=675;im.src=p[0];im.alt=p[1];if(p[0].includes('chai-lila'))im.className='w';s.appendChild(im);trk.appendChild(s);
+const trk=$('#trk'),dots=$('#dots'),lb=$('#lb'),car=$('.car');let cur=0;
+const gp=document.createElement('div'),cn=document.createElement('div');gp.className='gp';cn.className='cnt';car.append(gp,cn);
+P.forEach((p,i)=>{const s=document.createElement('div'),im=new Image();s.className='sl';s.style.setProperty('--u',`url("${p[0]}")`);im.decoding='async';if(i>1)im.loading='lazy';im.width=900;im.height=675;im.src=p[0];im.alt=p[1];if(p[0].includes('chai-lila'))im.className='w';s.appendChild(im);trk.appendChild(s);
  s.onclick=()=>{lb.querySelector('img').src=p[0];lb.classList.add('on')};
  const d=document.createElement('button');d.setAttribute('aria-label','Photo '+(i+1));d.onclick=()=>go(i);dots.appendChild(d)});
-function go(i){cur=(i+P.length)%P.length;trk.style.transform=`translateX(-${cur*100}%)`;const c=$('#cap');c.textContent=P[cur][1];c.classList.remove('chg');void c.offsetWidth;c.classList.add('chg');[...trk.children].forEach((s,k)=>s.classList.toggle('act',k===cur));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur))}
+function go(i){cur=(i+P.length)%P.length;trk.style.transform=`translateX(-${cur*100}%)`;const c=$('#cap');c.textContent=P[cur][1];c.classList.remove('chg');void c.offsetWidth;c.classList.add('chg');[...trk.children].forEach((s,k)=>s.classList.toggle('act',k===cur));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+ cn.textContent=(cur+1)+' / '+P.length;gp.style.animation='none';void gp.offsetWidth;gp.style.animation=''}
 $('#pv').onclick=()=>go(cur-1);$('#nx').onclick=()=>go(cur+1);go(0);
 let x0=null;trk.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
 trk.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(cur+(d<0?1:-1));x0=null});
@@ -393,7 +418,7 @@ function status(){const n=Date.now(),f=x=>new Date(`2026-12-05T${x.slice(0,2)}:$
 tick();status();let sc=0;setInterval(()=>{if(document.hidden)return;tick();if(++sc%30===0)status()},1000);
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));
 new IntersectionObserver(r=>{heroOn=r[0].isIntersecting;$('#top').classList.toggle('off',!heroOn)}).observe($('#top'));
-// map loads only when tapped (saves ~1 MB on first load)
+// map loads only when tapped
 $('#mapb').onclick=()=>{const f=document.createElement('iframe');f.className='map';f.title='Hotel Tulsi location';f.loading='lazy';f.src='https://www.google.com/maps?q=24.29117,75.640173&z=16&output=embed';$('#mapw').replaceChildren(f)};
 // whatsapp share
 $('#wa').onclick=()=>{const t=`🪔 Hotel Tulsi Grand Opening 🪔\n5 December 2026\nBhagwan Aagman 8 AM | Pooja 8:30-9:30 AM | Satyanarayan Katha 10:30-11:30 AM | Havan 12-1:30 PM | Prasad 2 PM\nWith best regards: Ankush Patidar & Goverdhan Patidar\n${location.href}`;
@@ -456,4 +481,14 @@ asb.onclick=()=>{if(asOn){asStop();say('Paused')}else{asStart();say('Auto-scroll
 asp.onclick=()=>{si=(si+1)%SPEEDS.length;asUI();say('Speed: '+SPEEDS[si][1])};
 ['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#asw'))return;touched=true;if(asOn){asStop();say('Paused · tap ⏬ to continue')}},{passive:true}));
 asUI();
+
+// ===== v3 =====
+// hero parallax
+const plx=$('#pl');
+addEventListener('scroll',()=>{if(heroOn)plx.style.transform=`translate3d(0,${scrollY*.25}px,0)`},{passive:true});
+// ripple on every .btn
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b)return;
+ const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');
+ s.className='rp';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+ b.appendChild(s);setTimeout(()=>s.remove(),650)});
 </script></body></html>
