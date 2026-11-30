@@ -241,10 +241,23 @@ h2::after{content:"";display:block;height:3px;width:0;margin:8px auto 0;border-r
 /* pause looping animations while hero is off-screen / tab hidden */
 #top.off *,.paused *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+/* mobile fit */
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{max-width:100%;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{overflow-x:clip}
+img,iframe{max-width:100%}
+.own b,footer,h2,.vc h3{overflow-wrap:anywhere}
+@media(max-width:400px){
+ section{padding:56px 14px}
+ .own b{font-size:1.45rem}
+ .fc{height:140px}.fc .f{font-size:.95rem}.fc .b{font-size:.8rem}
+ .cd{gap:8px}
+ footer{font-size:1.05rem}
+}
 </style></head><body>
 
 <div id="cut">
- <div class="cur l"><span>Hotel</span></div><div class="cur r"><span>Tulsi</span></div>
+ <div class="cur l"><span>HOTEL</span></div><div class="cur r"><span>TULSI</span></div>
  <div class="rib l"></div><div class="rib r"></div>
  <button class="bow" id="bow" aria-label="Tap to cut the ribbon">🎀</button><div class="sc" aria-hidden="true">✂️</div>
  <p class="hintc">Tap the ribbon to cut it &amp; open</p>
@@ -293,11 +306,11 @@ h2::after{content:"";display:block;height:3px;width:0;margin:8px auto 0;border-r
 
 <section id="count" class="reveal"><h2>Countdown</h2><p class="sub">Until the pujan begins, 5 December, 8:00 AM</p>
  <div class="cd" id="cd"><div><b id="d">0</b><small>Days</small></div><div><b id="h">0</b><small>Hours</small></div><div><b id="m">0</b><small>Minutes</small></div><div><b id="s">0</b><small>Seconds</small></div></div>
- <p id="done" hidden>Hotel Tulsi is opening today! 🎉</p></section>
+ <p id="done" hidden>HOTEL TULSI is opening today! 🎉</p></section>
 
 <section id="visit" class="reveal"><h2>Visit Us</h2>
  <div class="vc"><span class="pin">📍</span><h3 style="font:800 1.6rem var(--serif);margin:6px 0">HOTEL TULSI</h3>
-  <p class="sub" id="addr" style="margin:0 0 14px">Pure Veg Restaurant · Café · A.C. Rooms</p>
+  <p class="sub" id="addr" style="margin:0 0 14px">Pure Veg Restaurant · Café · A.C. Rooms · Clean Washroom</p>
   <div class="mapw" id="mapw"><button class="btn" id="mapb">🗺️ Tap to load map</button></div>
   <div style="display:grid;gap:10px;justify-items:center">
    <a class="btn" id="dir" target="_blank" rel="noopener" hidden>Get Directions</a>
