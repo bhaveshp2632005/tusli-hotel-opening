@@ -117,6 +117,7 @@ h2{font:800 2.1rem var(--serif);color:var(--gold2)}
 /* flip */
 .fl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fc{perspective:700px;height:150px}
+.fc:last-child:nth-child(odd){grid-column:1/-1}
 .fc>div{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
 .fc.on>div{transform:rotateY(180deg)}
 .fc span{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:grid;place-content:center;gap:4px;padding:10px;border:1px solid var(--gold)}
@@ -259,8 +260,8 @@ h2::after{content:"";display:block;height:3px;width:0;margin:8px auto 0;border-r
  <div class="arch">
   <div class="ganesh hi rise" style="--i:0"><span class="diya">🪔</span> श्री गणेशाय नमः <span class="diya">🪔</span></div>
   <small class="k rise" style="--i:1">GRAND OPENING</small>
-  <h1 class="rise" style="--i:2">Hotel<br>Tulsi</h1>
-  <p class="rise" style="--i:3;font-size:.85rem;letter-spacing:.12em">PURE VEG · RESTAURANT · CAFÉ · A.C. ROOMS</p>
+  <h1 class="rise" style="--i:2">HOTEL<br>TULSI</h1>
+  <p class="rise" style="--i:3;font-size:.85rem;letter-spacing:.12em">PURE VEG · RESTAURANT · CAFÉ · A.C. ROOMS · CLEAN WASHROOM</p>
   <div class="chip rise" style="--i:4">5 December 2026</div>
   <p class="rise" style="--i:5;font-size:.95rem">You are warmly invited to bless our new beginning</p>
   <button class="btn rise" id="party" style="--i:6;margin-top:14px">🎉 Tap to Celebrate</button>
@@ -268,13 +269,13 @@ h2::after{content:"";display:block;height:3px;width:0;margin:8px auto 0;border-r
  <div class="scroll" aria-hidden="true">⌄</div>
 </section>
 
-<div class="mq" aria-hidden="true"><div><span>🪔 Pure Veg</span><span>🍽️ Restaurant</span><span>☕ Café</span><span>🛏️ A.C. Rooms</span><span>📸 Selfie Point</span><span>🙏 5 December 2026</span><span>🪔 Pure Veg</span><span>🍽️ Restaurant</span><span>☕ Café</span><span>🛏️ A.C. Rooms</span><span>📸 Selfie Point</span><span>🙏 5 December 2026</span></div></div>
+<div class="mq" aria-hidden="true"><div><span>🪔 Pure Veg</span><span>🍽️ Restaurant</span><span>☕ Café</span><span>🛏️ A.C. Rooms</span><span>🚿 Clean Washroom</span><span>📸 Selfie Point</span><span>🙏 5 December 2026</span><span>🪔 Pure Veg</span><span>🍽️ Restaurant</span><span>☕ Café</span><span>🛏️ A.C. Rooms</span><span>🚿 Clean Washroom</span><span>📸 Selfie Point</span><span>🙏 5 December 2026</span></div></div>
 
 <section class="reveal"><p class="orn">✦ ✦ ✦</p><h2>Shubh Aarambh</h2>
  <p class="sub hi" id="tw" data-t="आपके आशीर्वाद से हमारी नई शुरुआत" style="min-height:1.6em"></p>
  <p>With the grace of Lord Ganesha and your blessings, we joyfully invite you and your family to the opening of our new venture.</p>
- <div class="names"><div class="own"><b>Ankush Patidar</b>s/o Shri Dinesh ji Patidar</div>
- <div class="own"><b>Goverdhan Patidar</b>s/o Shri Ramgopal ji Patidar</div></div>
+ <div class="names"><div class="own"><b>ANKUSH PATIDAR</b>s/o Shri Dinesh ji Patidar</div>
+ <div class="own"><b>GOVERDHAN PATIDAR</b>s/o Shri Ramgopal ji Patidar</div></div>
 </section>
 
 <section id="prog" class="reveal"><h2>Programme</h2><p class="sub">Saturday, 5 December 2026 · tap a card for details</p>
@@ -295,14 +296,14 @@ h2::after{content:"";display:block;height:3px;width:0;margin:8px auto 0;border-r
  <p id="done" hidden>Hotel Tulsi is opening today! 🎉</p></section>
 
 <section id="visit" class="reveal"><h2>Visit Us</h2>
- <div class="vc"><span class="pin">📍</span><h3 style="font:800 1.6rem var(--serif);margin:6px 0">Hotel Tulsi</h3>
+ <div class="vc"><span class="pin">📍</span><h3 style="font:800 1.6rem var(--serif);margin:6px 0">HOTEL TULSI</h3>
   <p class="sub" id="addr" style="margin:0 0 14px">Pure Veg Restaurant · Café · A.C. Rooms</p>
   <div class="mapw" id="mapw"><button class="btn" id="mapb">🗺️ Tap to load map</button></div>
   <div style="display:grid;gap:10px;justify-items:center">
    <a class="btn" id="dir" target="_blank" rel="noopener" hidden>Get Directions</a>
    <a class="btn" id="call" hidden>Call Us</a>
    <button class="btn g" id="wa">Share on WhatsApp</button></div></div></section>
-<footer>Ankush &amp; Goverdhan Patidar<small>Your presence &amp; blessings will make our day. 🙏</small></footer>
+<footer>ANKUSH &amp; GOVERDHAN PATIDAR<small>Your presence &amp; blessings will make our day. 🙏</small></footer>
 </main>
 
 <div id="lb" role="dialog" aria-label="Photo viewer"><button id="lbx" aria-label="Close">✕</button><img alt=""></div>
@@ -373,7 +374,7 @@ trk.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches
 const cl=()=>lb.classList.remove('on');$('#lbx').onclick=cl;lb.onclick=e=>{if(e.target===lb)cl()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
 // flip cards
-[["🌿","Pure Veg","100% pure vegetarian kitchen, India reimagined."],["🍽️","Restaurant & Café","Wholesome meals, snacks and café favourites."],["🛏️","A.C. Rooms","Comfortable air-conditioned rooms for your stay."],["📸","Selfie Point","Pose with our golden leaf and make memories."]]
+[["🌿","Pure Veg","100% pure vegetarian kitchen, India reimagined."],["🍽️","Restaurant & Café","Wholesome meals, snacks and café favourites."],["🛏️","A.C. Rooms","Comfortable air-conditioned rooms for your stay."],["🚿","Clean Washroom","Neat, hygienic and spotless washrooms for you and your family."],["📸","Selfie Point","Pose with our golden leaf and make memories."]]
 .forEach((c,i)=>{const d=document.createElement('div');d.className='fc';d.style.setProperty('--k',i);d.tabIndex=0;d.setAttribute('role','button');
  d.innerHTML=`<div><span class="f"><em>${c[0]}</em>${c[1]}</span><span class="b">${c[2]}</span></div>`;
  const t=()=>d.classList.toggle('on');d.onclick=t;d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}};$('#fl').appendChild(d)});
