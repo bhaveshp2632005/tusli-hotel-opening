@@ -1,0 +1,27 @@
+FREE HOSTING (pick one, all free, all take the whole folder as-is)
+
+1) Netlify (easiest):  app.netlify.com/drop  -> drag this whole "tulsi-opening" folder.
+2) Cloudflare Pages:   Workers & Pages -> Create -> Pages -> Upload assets -> drop the folder.
+3) GitHub Pages:       push the folder contents to a repo -> Settings -> Pages -> main branch.
+   (GitHub Pages ignores the _headers file, so caching is a little weaker there.)
+
+AFTER DEPLOYING - WhatsApp link preview
+  In index.html change
+    <meta property="og:image" content="photos/og-image.jpg">
+  to your full link, e.g.
+    <meta property="og:image" content="https://YOUR-SITE.netlify.app/photos/og-image.jpg">
+  (WhatsApp needs the full https:// address to show the preview picture.)
+
+MUSIC
+  song.mp3 is included. Keep it next to index.html when you upload the folder.
+  Guests hear it after they cut the ribbon; the Play/Pause button is at bottom-left.
+
+AUTO-SCROLL
+  Starts by itself a few seconds after the ribbon is cut. Any touch pauses it.
+  Bottom-right buttons: resume/pause and speed (Slow / 1x / 2x).
+
+PHOTO MAP (event -> photo file in /photos)
+  Bhagwan Aagman -> ev-aagman.webp     Pooja  -> ev-pooja.webp
+  Satyanarayan   -> ev-katha.webp / ev-katha-full.webp (invite card)
+  Havan          -> ev-havan.webp      Prasad -> ev-prasad.webp
+  (ev-*-t.webp are tiny round thumbnails)
